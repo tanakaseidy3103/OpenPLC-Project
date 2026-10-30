@@ -1,0 +1,48 @@
+# Credenciais (apenas o modelo é versionado)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Bancos SQLite de desenvolvimento
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# OpenPLC (saída de compilação)
+build/
+
+# Unity
+unity/*/[Ll]ibrary/
+unity/*/[Tt]emp/
+unity/*/[Ll]ogs/
+unity/*/[Uu]ser[Ss]ettings/
+unity/*/[Oo]bj/
+unity/*/[Bb]uild/
+unity/*/[Bb]uilds/
+unity/*/MemoryCaptures/
+unity/*/.vs/
+*.csproj
+*.sln
+*.pidb.meta
+*.pdb.meta
+
+# Caches, logs e temporários
+*.log
+*.tmp
+.cache/
+.DS_Store
+Thumbs.db

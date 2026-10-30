@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "name": "PLC PROJETO",
+    "type": "plc-library"
+  },
+  "data": {
+    "pous": [],
+    "dataTypes": [],
+    "libraries": [],
+    "configuration": {
+      "resource": {
+        "tasks": [],
+        "instances": [],
+        "globalVariables": []
+      }
+    }
+  }
+}
