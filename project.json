@@ -4,15 +4,16 @@
     "type": "plc-library"
   },
   "data": {
-    "pous": [],
     "dataTypes": [],
-    "libraries": [],
+    "globalVariableLists": [],
+    "pous": [],
     "configuration": {
       "resource": {
         "tasks": [],
         "instances": [],
         "globalVariables": []
       }
-    }
+    },
+    "libraries": []
   }
 }
