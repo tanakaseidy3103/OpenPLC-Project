@@ -73,6 +73,10 @@ def create_app(db_path: str = None, plc_mode: str = None, clock=time.monotonic, 
     async def plc_unavailable(_, exc):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
 
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
+
     @app.get("/api/state")
     async def get_state():
         return station.state()

@@ -13,8 +13,9 @@ DEMO_CARDS = [("CARD-0001", "Visitante autorizado", 1), ("CARD-0002", "Cartão b
 
 class Database:
     def __init__(self, path: str):
-        self.conn = sqlite3.connect(path, check_same_thread=False)
+        self.conn = sqlite3.connect(path, check_same_thread=False, timeout=10)
         self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA journal_mode=WAL")
         self.conn.executescript(SCHEMA)
         if not self.conn.execute("SELECT 1 FROM cards LIMIT 1").fetchone():
             self.conn.executemany("INSERT INTO cards VALUES (?, ?, ?)", DEMO_CARDS)
