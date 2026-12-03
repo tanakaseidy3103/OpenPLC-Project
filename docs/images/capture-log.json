@@ -1,0 +1,15 @@
+{
+  "captured": {
+    "01-dashboard": "01-dashboard.png",
+    "02-plc-status": "02-plc-status.png",
+    "03-simulation": "03-simulation.png",
+    "04-rfid-authorized": "04-rfid-authorized.png",
+    "05-gate-unlocked": "05-gate-unlocked.png",
+    "06-passage-detected": "06-passage-detected.png",
+    "07-emergency-active": "07-emergency-active.png",
+    "08-event-history": "08-event-history.png",
+    "09-api-docs": "09-api-docs.png",
+    "10-mobile-dashboard": "10-mobile-dashboard.png"
+  },
+  "consoleErrors": []
+}
