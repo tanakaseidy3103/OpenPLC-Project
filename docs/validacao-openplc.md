@@ -8,7 +8,7 @@ Versão: OpenPLC Editor 4.3.3 · Projeto: `plc/catraca` · Alvo: OpenPLC Simulat
 |---|---|---|
 | Compilação ST → firmware do simulador | `openplc-cli compile plc/catraca --target "OpenPLC Simulator"` | ✅ `ok: true` |
 | Carga no simulador | `openplc-cli upload plc/catraca --target "OpenPLC Simulator" --port=sim -y` | ✅ `uploaded: true` |
-| Cenários contra o motor Python (cópia da lógica, **não** o OpenPLC) | `cd rules && python -m unittest` | ✅ 9/9 |
+| Cenários contra o motor Python (cópia da lógica, **não** o OpenPLC) | `cd rules && python -m unittest` | ✅ 9/9 em 2026-10-30; 14/14 (8 cenários) em 2026-12-03 |
 
 ## O que NÃO pôde ser automatizado
 
@@ -40,6 +40,9 @@ os mesmos cenários de [`plc/scenarios/catraca.json`](../plc/scenarios/catraca.j
 | emergencia_bloqueia_cartao | 0 EMERG=T ⇒ F · 1 s RFID=T ⇒ F · 2 s RFID=F, EMERG=F ⇒ F | ☐ |
 | emergencia_trava_catraca_liberada | 0 RFID=T ⇒ T · 1 s RFID=F, EMERG=T ⇒ F · 2 s EMERG=F ⇒ F | ☐ |
 | passagem_trava_imediatamente | 0 RFID=T ⇒ T · 1 s RFID=F, PASS=T ⇒ F · 2 s PASS=F ⇒ F | ☐ |
+| pulsos_repetidos_nao_estendem_tempo | 0 RFID=T ⇒ T · 2 s RFID=F ⇒ T · 3 s RFID=T ⇒ T · 4.9 s ⇒ T · 5 s ⇒ F | ☐ |
+| emergencia_tem_prioridade_sobre_passagem_e_cartao | 0 RFID=T, EMERG=T, PASS=T ⇒ F · 1 s RFID=F, PASS=F ⇒ F | ☐ |
+| cartao_mantido_com_passagem_nao_reabre | 0 RFID=T ⇒ T · 1 s PASS=T ⇒ F · 2 s PASS=F ⇒ F | ☐ |
 | cartao_mantido_nao_reabre | 0 RFID=T ⇒ T · 6 s ⇒ F · 9 s RFID=F ⇒ F · 10 s RFID=T ⇒ T | ☐ |
 
 Data / responsável: __________
