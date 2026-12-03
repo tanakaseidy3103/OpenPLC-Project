@@ -4,44 +4,287 @@
     {
       "name": "cartao_autorizado_libera_e_expira",
       "steps": [
-        { "t": 0, "set": {}, "expect": { "GATE_UNLOCK": false } },
-        { "t": 1, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": true } },
-        { "t": 2, "set": { "RFID_AUTHORIZED": false }, "expect": { "GATE_UNLOCK": true } },
-        { "t": 7, "set": {}, "expect": { "GATE_UNLOCK": false } }
+        {
+          "t": 0,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "RFID_AUTHORIZED": false
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 7,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
       ]
     },
     {
       "name": "emergencia_bloqueia_cartao",
       "steps": [
-        { "t": 0, "set": { "EMERGENCY_ACTIVE": true }, "expect": { "GATE_UNLOCK": false } },
-        { "t": 1, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": false } },
-        { "t": 2, "set": { "RFID_AUTHORIZED": false, "EMERGENCY_ACTIVE": false }, "expect": { "GATE_UNLOCK": false } }
+        {
+          "t": 0,
+          "set": {
+            "EMERGENCY_ACTIVE": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "RFID_AUTHORIZED": false,
+            "EMERGENCY_ACTIVE": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
       ]
     },
     {
       "name": "emergencia_trava_catraca_liberada",
       "steps": [
-        { "t": 0, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": true } },
-        { "t": 1, "set": { "RFID_AUTHORIZED": false, "EMERGENCY_ACTIVE": true }, "expect": { "GATE_UNLOCK": false } },
-        { "t": 2, "set": { "EMERGENCY_ACTIVE": false }, "expect": { "GATE_UNLOCK": false } }
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "RFID_AUTHORIZED": false,
+            "EMERGENCY_ACTIVE": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "EMERGENCY_ACTIVE": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
       ]
     },
     {
       "name": "passagem_trava_imediatamente",
       "steps": [
-        { "t": 0, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": true } },
-        { "t": 1, "set": { "RFID_AUTHORIZED": false, "PASSAGE_SENSOR": true }, "expect": { "GATE_UNLOCK": false } },
-        { "t": 2, "set": { "PASSAGE_SENSOR": false }, "expect": { "GATE_UNLOCK": false } }
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "RFID_AUTHORIZED": false,
+            "PASSAGE_SENSOR": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "PASSAGE_SENSOR": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
       ]
     },
     {
       "name": "cartao_mantido_nao_reabre",
       "steps": [
-        { "t": 0, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": true } },
-        { "t": 6, "set": {}, "expect": { "GATE_UNLOCK": false } },
-        { "t": 8, "set": {}, "expect": { "GATE_UNLOCK": false } },
-        { "t": 9, "set": { "RFID_AUTHORIZED": false }, "expect": { "GATE_UNLOCK": false } },
-        { "t": 10, "set": { "RFID_AUTHORIZED": true }, "expect": { "GATE_UNLOCK": true } }
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 6,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 8,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 9,
+          "set": {
+            "RFID_AUTHORIZED": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 10,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "pulsos_repetidos_nao_estendem_tempo",
+      "steps": [
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "RFID_AUTHORIZED": false
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 3,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 4.9,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 5,
+          "set": {},
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "emergencia_tem_prioridade_sobre_passagem_e_cartao",
+      "steps": [
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true,
+            "EMERGENCY_ACTIVE": true,
+            "PASSAGE_SENSOR": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "RFID_AUTHORIZED": false,
+            "PASSAGE_SENSOR": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "cartao_mantido_com_passagem_nao_reabre",
+      "steps": [
+        {
+          "t": 0,
+          "set": {
+            "RFID_AUTHORIZED": true
+          },
+          "expect": {
+            "GATE_UNLOCK": true
+          }
+        },
+        {
+          "t": 1,
+          "set": {
+            "PASSAGE_SENSOR": true
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        },
+        {
+          "t": 2,
+          "set": {
+            "PASSAGE_SENSOR": false
+          },
+          "expect": {
+            "GATE_UNLOCK": false
+          }
+        }
       ]
     }
   ]
