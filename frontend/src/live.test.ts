@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeEvent } from "./i18n";
+import { describeEvent, setLang } from "./i18n";
 import { applyMessage, initialLive, MAX_EVENTS, parseMessage } from "./live";
 import type { PlcEvent, PlcState } from "./types";
 
@@ -7,6 +7,7 @@ const state = (open: boolean): PlcState => ({
   mode: "simulation",
   mode_label: "sim",
   connected: true,
+  simulated: true,
   inputs: { RFID_AUTHORIZED: false, EMERGENCY_ACTIVE: false, PASSAGE_SENSOR: false },
   outputs: { GATE_UNLOCK: open },
 });
@@ -53,8 +54,14 @@ describe("parseMessage", () => {
 });
 
 describe("describeEvent", () => {
-  it("explains denial reason", () => {
-    const text = describeEvent({ id: 1, ts: 0, kind: "access", data: { card_id: "X", granted: false, reason: "unknown_card" } });
-    expect(text).toContain("cartão desconhecido");
+  const denied = (reason: "unknown_card"): PlcEvent => ({ id: 1, ts: 0, kind: "access", data: { card_id: "X", granted: false, reason } });
+  it("explains denial reason in each language", () => {
+    setLang("pt");
+    expect(describeEvent(denied("unknown_card"))).toContain("cartão desconhecido");
+    setLang("ja");
+    expect(describeEvent(denied("unknown_card"))).toContain("未登録のカード");
+    setLang("en");
+    expect(describeEvent(denied("unknown_card"))).toContain("unknown card");
+    setLang("ja");
   });
 });
