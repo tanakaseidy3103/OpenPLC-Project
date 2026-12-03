@@ -105,10 +105,17 @@ def test_websocket_snapshot_and_events(client):
         assert kinds == {"gate", "access"}
 
 
-def test_openplc_mode_is_explicitly_unavailable():
+def test_openplc_mode_never_simulates_inputs(monkeypatch):
+    # sem Runtime real: a API responde com erro claro e NÃO cai para a simulação
+    for var in ("OPENPLC_USERNAME", "OPENPLC_PASSWORD"):
+        monkeypatch.delenv(var, raising=False)
     app = create_app(db_path=":memory:", plc_mode="openplc", run_loop=False)
     with TestClient(app) as c:
         s = c.get("/api/state").json()
-        assert s["mode"] == "openplc" and s["connected"] is False
-        assert s["outputs"]["GATE_UNLOCK"] is False
-        assert c.post("/api/rfid/swipe", json={"card_id": "CARD-0001"}).status_code == 503
+        assert s["mode"] == "openplc" and s["connected"] is False and s["simulated"] is False
+        assert s["inputs"] == {} and s["outputs"] == {}
+        r = c.post("/api/rfid/swipe", json={"card_id": "CARD-0001"})
+        assert r.status_code == 409 and "modo openplc" in r.json()["detail"]
+        assert c.post("/api/sensors/passage").status_code == 409
+        assert c.post("/api/emergency", json={"active": True}).status_code == 409
+        assert c.get("/api/events").json() == []  # nenhum evento simulado foi gravado
